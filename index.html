@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аян & Айша — Үйлену тойына шақырту</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Жалпы стильдер */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fdfbf7;
+            color: #3d3d3d;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            min-height: 100vh;
+            box-shadow: 0 0 25px rgba(0,0,0,0.05);
+            position: relative;
+            padding-bottom: 100px;
+            overflow-x: hidden;
+        }
+
+        /* Декоративті жиектер */
+        .decor-frame {
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Секциялар */
+        section {
+            padding: 50px 25px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Тақырыптар мен Мәтін */
+        h1, h2, .wedding-title {
+            font-family: 'Marck Script', cursive;
+            color: #c5a059;
+        }
+        .wedding-title {
+            font-size: 42px;
+            margin: 20px 0;
+            font-weight: normal;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: #c5a059;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .poem {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #666;
+            margin: 25px 0;
+        }
+        .important-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #444;
+            margin: 15px 0;
+        }
+
+        /* Музыка блогы */
+        .music-box {
+            background-color: #faf6f0;
+            border: 1px dashed #c5a059;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .music-title {
+            font-size: 14px;
+            color: #c5a059;
+            font-weight: 600;
+        }
+        .music-box i {
+            color: #c5a059;
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Мәліметтер (Күні, Уақыты, Орны) */
+        .info-card {
+            background: #fffdf9;
+            border: 1px solid #f1eae0;
+            border-radius: 8px;
+            padding: 25px 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .info-card i {
+            font-size: 28px;
+            color: #c5a059;
+            margin-bottom: 12px;
+        }
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        /* Төмен санау таймері */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .timer-block {
+            background: #faf6f0;
+            padding: 10px;
+            border-radius: 6px;
+            min-width: 70px;
+        }
+        .timer-num {
+            font-size: 22px;
+            font-weight: 600;
+            color: #c5a059;
+            display: block;
+        }
+        .timer-label {
+            font-size: 11px;
+            color: #888;
+        }
+
+        /* RSVP Форма стильдері */
+        .rsvp-form {
+            text-align: left;
+            background: #faf6f0;
+            padding: 25px 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+            color: #444;
+        }
+        .input-text, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dcd1be;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            background-color: #fff;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-text:focus, select:focus, textarea:focus {
+            border-color: #c5a059;
+            box-shadow: 0 0 5px rgba(197,160,89,0.2);
+        }
+        .radio-group {
+            margin-top: 8px;
+        }
+        .radio-label {
+            display: block;
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .radio-label input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .checkmark {
+            position: absolute;
+            top: 0; left: 0;
+            height: 20px; width: 20px;
+            background-color: #fff;
+            border: 1px solid #dcd1be;
+            border-radius: 50%;
+        }
+        .radio-label input:checked ~ .checkmark {
+            background-color: #c5a059;
+            border-color: #c5a059;
+        }
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        .radio-label input:checked ~ .checkmark:after {
+            display: block;
+        }
+        .radio-label .checkmark:after {
+            top: 6px; left: 6px;
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: white;
+        }
+        .submit-btn {
+            width: 100%;
+            background-color: #c5a059;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .submit-btn:hover {
+            background-color: #b08d47;
+        }
+
+        /* Футер */
+        footer {
+            padding: 40px 20px;
+            background-color: #faf6f0;
+            text-align: center;
+            border-top: 1px solid #f1eae0;
+        }
+
+        /* Бөліп тұратын сызықтар */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #c5a059, transparent);
+            margin: 20px auto;
+            width: 70%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="decor-frame"></div>
+
+    <section style="padding-top: 70px;">
+        <p style="letter-spacing: 3px; font-size: 12px; text-transform: uppercase; color: #888;">Үйлену тойына шақырту</p>
+        <div class="divider"></div>
+        <h1 class="wedding-title">Аян & Айша</h1>
+        <div class="divider"></div>
+        
+        <p class="poem">
+            Жүректен шыққан сезімнің тұмары боп,<br>
+            Жанымыздың алаулап шырағы боп.<br>
+            Басталады өмірдің жаңа белесі,<br>
+            Қос аққудың мәңгілік сыңары боп.
+        </p>
+    </section>
+
+    <section style="padding: 10px 25px;">
+        <div class="music-box">
+            <i class="fa-solid fa-compact-disc"></i>
+            <span class="music-title">Әуен: Нұрлан Әлімжанов — Ақ құсым</span>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Құрметті қонақтар!</h2>
+        <p style="font-size: 15px; color: #555; text-align: justify; text-indent: 20px; margin-bottom: 15px;">
+            Ұлымыз <strong>Аян</strong> мен келініміз <strong>Айшаның</strong> шаңырақ көтеріп, отау құру салтанатына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+        </p>
+        <p style="font-size: 15px; color: #555; text-align: justify; text-indent: 20px;">
+            Қуанышымызды бөлісіп, жас жұбайларға ақ батаңызды беріп, кешіміздің сыйлы қонағы болыңыздар!
+        </p>
+    </section>
+
+    <section>
+        <h2 class="section-title">Той Салтанаты</h2>
+        
+        <div class="info-card">
+            <i class="fa-regular fa-calendar-days"></i>
+            <h3>Күні мен Уақыты</h3>
+            <p class="important-text">28 тамыз 2026 жыл</p>
+            <p style="font-size: 14px; color: #666;">Басталуы: сағат 18:00-де</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fa-solid fa-hotel"></i>
+            <h3>Той Орны</h3>
+            <p class="important-text">«Ай-керім» мейрамханасы</p>
+            <p style="font-size: 14px; color: #666;"><i class="fa-solid fa-map-pin"></i> Ақтау қаласы</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title" style="font-size: 20px;">Тойға дейін қалды</h2>
+        <div class="timer-container" id="countdown">
+            <div class="timer-block">
+                <span class="timer-num" id="days">00</span>
+                <span class="timer-label">күн</span>
+            </div>
+            <div class="timer-block">
+                <span class="timer-num" id="hours">00</span>
+                <span class="timer-label">сағат</span>
+            </div>
+            <div class="timer-block">
+                <span class="timer-num" id="minutes">00</span>
+                <span class="timer-label">минут</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">RSVP</h2>
+        <p style="font-size: 13px; color: #777; margin-bottom: 15px;">
+            Тойды жоғары деңгейде ұйымдастыру мақсатында қатысуыңызды нақтылауыңызды өтінеміз.
+        </p>
+        
+        <form class="rsvp-form" id="weddingForm">
+            <div class="form-group">
+                <label class="form-label" for="guestName">Аты-жөніңіз:</label>
+                <input type="text" id="guestName" class="input-text" placeholder="Мысалы: Арман, Аяла" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Сіз тойға келесіз бе?</label>
+                <div class="radio-group">
+                    <label class="radio-label">Иә, міндетті түрде барамын!
+                        <input type="radio" name="attendance" value="Иә" checked>
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="radio-label">Өкінішке орай, келе алмаймын.
+                        <input type="radio" name="attendance" value="Жоқ">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="withWho">Кіммен келесіз?</label>
+                <select id="withWho">
+                    <option value="Жалғыз өзім">Жалғыз өзім</option>
+                    <option value="Жұбайыммен бірге">Жұбайыммен (жолдасыммен) бірге</option>
+                    <option value="Отбасымызбен">Отбасымызбен</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="wishes">Жас жұбайларға ақ тілегіңіз:</label>
+                <textarea id="wishes" rows="4" placeholder="Жүректен шыққан ақ тілегіңізді осында жаза аласыз..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Растау</button>
+        </form>
+    </section>
+
+    <footer>
+        <p style="font-family: 'Playfair Display', serif; font-size: 16px; color: #333; font-weight: 600;">
+            Сіздерді асыға күтеміз!
+        </p>
+        <p style="font-size: 13px; color: #888; margin-top: 5px;">
+            Той иелері: Аян мен Айшаның ата-аналары.
+        </p>
+    </footer>
+</div>
+
+<script>
+    // ТӨМЕН САНАУ ТАЙМЕРІНІҢ СКРИПТІ
+    const weddingDate = new Date("Aug 28, 2026 18:00:00").getTime();
+
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+        document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+        document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+        document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+
+        if (distance < 0) {
+            clearInterval(timer);
+            document.getElementById("countdown").innerHTML = "<p style='color:#c5a059; font-weight:600;'>Той басталды!</p>";
+        }
+    }, 1000);
+
+    // ФОРМАНЫ ЖІБЕРУДІ БАСҚАРУ
+    document.getElementById("weddingForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById("guestName").value;
+        const attendance = document.querySelector('input[name="attendance"]:checked').value;
+        
+        alert("Рақмет, " + name + "! Жауабыңыз сәтті қабылданды.\\nҚатысуыңыз: " + attendance);
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
